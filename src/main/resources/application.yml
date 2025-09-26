@@ -1,0 +1,94 @@
+server:
+  servlet:
+    context-path: /api/v1
+  port: 8081
+
+spring:
+  application:
+    name: yummymap-backend
+
+  messages:
+    basename: ValidationMessages
+    encoding: UTF-8
+  
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DATABASE_HOST}:${DATABASE_PORT}/${DATABASE_NAME}?useSSL=false&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&preserveInstants=true&forceConnectionTimeZoneToSession=true
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+    clean-disabled: true
+
+  mail:
+    host: ${SMTP_HOST}
+    port: ${SMTP_PORT}
+    username: ${SMTP_USERNAME}
+    password: ${SMTP_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+app:
+  project-name: ${APPLICATION_NAME}
+  frontend-url: ${APPLICATION_FRONTEND_URL}
+  backend-url: ${APPLICATION_BACKEND_URL}
+
+mail:
+  from: ${SMTP_MAIL_FROM}
+
+security:
+  email-verification:
+    ttl-minutes: 10
+    resend-min-interval: 1
+
+  tokens:
+    pepper: ${TOKENS_PEPPER}
+
+  jwt:
+    alg: HS256
+    issuer: yeager-api
+    audience: yeager-clients
+    access-ttl-minutes: ${JWT_ACCESS_EXPIRATION}
+    refresh-ttl-days: ${JWT_REFRESH_EXPIRATION}
+    active-kid: ${JWT_ACTIVE_KID}
+    secrets:
+      hmac-2025-09: ${JWT_SECRET_HMAC_2025_09}
+
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS}
+
+  cleanup:
+    mark-expired-cron: 0 */10 * * * *
+    delete-sessions-cron: 0 */15 * * * *
+    expire-uats-cron: 0 */10 * * * *
+    delete-uats-cron: 0 */15 * * * *
+
+    session-retention-days: 1
+    token-retention-days: 1
+    batch-size: 500
+
+storage:
+  images:
+    base-path: /var/app/images
+    public-base-url: /images/
+    max-size-bytes: 15728640
+    allowed-mime: image/jpg, image/jpeg, image/png
+    connect-timeout-ms: 5000
+    read-timeout-ms: 15000

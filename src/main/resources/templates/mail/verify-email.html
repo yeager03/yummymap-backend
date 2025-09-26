@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <title>Подтверждение email</title>
+    <style type="text/css">
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            height: 100% !important;
+            width: 100% !important;
+        }
+
+        * {
+            -ms-text-size-adjust: 100%;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        table, td {
+            mso-table-lspace: 0pt !important;
+            mso-table-rspace: 0pt !important;
+        }
+
+        table {
+            border-collapse: collapse !important;
+        }
+
+        img {
+            border: 0;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+            -ms-interpolation-mode: bicubic;
+        }
+
+        body {
+            font-family: 'Inter', Helvetica, Arial, sans-serif;
+            background-color: #f2f4f7;
+            color: #1f2937;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .wrapper {
+            width: 100%;
+            background-color: #f2f4f7;
+            padding: 24px 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(2, 6, 23, 0.06);
+        }
+
+        .header {
+            padding: 28px 32px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #ffffff 60%);
+            border-bottom: 1px solid #eef2ff;
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: #111827;
+            margin: 0;
+        }
+
+        .content {
+            padding: 28px 32px;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 12px;
+            color: #111827;
+        }
+
+        .lead {
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0 0 16px;
+            color: #374151;
+        }
+
+        .muted {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .btn-wrap {
+            padding: 12px 0 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            background-color: #2563eb;
+            color: #ffffff !important;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            opacity: .95;
+        }
+
+        .codebox {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-family: Consolas, Monaco, "Courier New", monospace;
+            font-size: 13px;
+            color: #111827;
+            word-break: break-all;
+        }
+
+        .footer {
+            padding: 18px 32px 26px;
+            background: #ffffff;
+            color: #6b7280;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .preheader {
+            display: none !important;
+            visibility: hidden;
+            opacity: 0;
+            color: transparent;
+            height: 0;
+            width: 0;
+            overflow: hidden;
+            mso-hide: all;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body, .wrapper {
+                background-color: #0b1220 !important;
+            }
+
+            .container {
+                background-color: #0f172a !important;
+                box-shadow: none !important;
+            }
+
+            .header {
+                background: linear-gradient(135deg, #111827 0%, #0f172a 60%) !important;
+                border-bottom-color: #1f2937 !important;
+            }
+
+            .brand, .title {
+                color: #f9fafb !important;
+            }
+
+            .lead {
+                color: #e5e7eb !important;
+            }
+
+            .muted {
+                color: #9ca3af !important;
+            }
+
+            .codebox {
+                background: #111827 !important;
+                border-color: #1f2937 !important;
+                color: #e5e7eb !important;
+            }
+
+            .footer {
+                background: #0f172a !important;
+                color: #9ca3af !important;
+            }
+        }
+    </style>
+    <style type="text/css">
+        body, table, td, a {
+            font-family: Arial, sans-serif !important;
+        }
+    </style>
+</head>
+<body style="margin:0; padding:0;">
+<div class="preheader" th:text="'Подтвердите email для ' + ${projectName}">Подтвердите email для ProjectName</div>
+
+<table role="presentation" cellpadding="0" cellspacing="0" class="wrapper" width="100%">
+    <tr>
+        <td align="center">
+            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" class="container">
+                <tr>
+                    <td class="content">
+                        <h2 class="title">Подтвердите ваш email</h2>
+                        <p class="lead">Вы получили это письмо, потому что на платформе <strong
+                                th:text="${projectName}">ProjectName</strong> была выполнена регистрация или запрошено
+                            подтверждение адреса электронной почты.</p>
+                        <p class="lead">Пожалуйста, нажмите кнопку ниже, чтобы завершить подтверждение. Ссылка будет
+                            действительна <strong th:text="${ttlMinutes}">15</strong> минут.</p>
+
+                        <div class="btn-wrap">
+                            <a class="btn" th:href="${link}" target="_blank" rel="noopener">Подтвердить email</a>
+                        </div>
+
+                        <p class="muted">Если кнопка не работает, скопируйте и вставьте эту ссылку в адресную строку
+                            браузера:</p>
+                        <div class="codebox"><a th:href="${link}" th:text="${link}" target="_blank" rel="noopener">https://example.com/confirm</a>
+                        </div>
+
+                        <p class="muted" style="margin-top:16px;">Если вы не запрашивали это письмо, просто
+                            проигнорируйте его — ваш адрес останется неподтверждённым.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="footer">
+                        <div>© <span th:text="${#dates.format(#dates.createNow(),'yyyy')}">2025</span> <span
+                                th:text="${projectName}">ProjectName</span>. Все права защищены.
+                        </div>
+                        <div style="margin-top:6px;" class="muted">Это автоматическое сообщение, отвечать на него не
+                            нужно.
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
